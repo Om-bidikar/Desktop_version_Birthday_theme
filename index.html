@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Chiku ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;1,300&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0a0010;
+  text-align:center;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:background 2.5s ease;
+}
+canvas#stars{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+.pink-bg{ background:linear-gradient(135deg,#1a0020,#3d0030,#1a0020); }
+.final-bg{ background:linear-gradient(135deg,#1a0020,#3d0030,#1a0020); animation:bgPulse 4s ease-in-out infinite alternate; }
+@keyframes bgPulse{
+  0%{background:linear-gradient(135deg,#1a0020,#3d0030,#1a0020);}
+  100%{background:linear-gradient(135deg,#250030,#4d0040,#250030);}
+}
+.container{
+  position:relative;z-index:10;
+  width:100%;max-width:580px;
+  padding:60px 70px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.glass-card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,150,200,0.2);
+  border-radius:28px;
+  padding:48px 56px;width:100%;
+  box-shadow:0 8px 60px rgba(255,0,120,0.12),0 0 0 1px rgba(255,255,255,0.05) inset;
+  animation:cardIn .5s ease;
+  position:relative;overflow:hidden;
+}
+.glass-card::before{
+  content:'';position:absolute;inset:0;border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+h2{
+  color:#fff;font-size:1.9rem;font-weight:400;
+  line-height:1.45;margin-bottom:8px;letter-spacing:.01em;
+}
+.handwriting{
+  font-family:'Pacifico',cursive;font-size:2.5rem;
+  background:linear-gradient(90deg,#ff9de0,#ff4da6,#c96dff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.3;display:block;min-height:3.5rem;
+}
+.subtitle{
+  color:rgba(255,180,220,0.7);font-size:1rem;font-weight:300;
+  font-style:italic;margin-top:8px;
+}
+.btn{
+  display:inline-block;margin-top:28px;padding:15px 48px;border:none;
+  border-radius:50px;background:linear-gradient(135deg,#ff4da6,#c96dff);
+  color:white;font-size:1.1rem;font-family:'Poppins',sans-serif;font-weight:500;
+  cursor:pointer;position:relative;z-index:1001;
+  transition:transform .2s ease,box-shadow .2s ease;
+  box-shadow:0 4px 24px rgba(255,77,166,0.5);letter-spacing:.02em;
+}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 36px rgba(255,77,166,0.65);}
+.btn:active{transform:scale(.96);}
+#banner{
+  display:none;width:600px;position:fixed;top:36px;left:50%;
+  transform:translateX(-50%);transform-origin:top center;z-index:5;
+  filter:drop-shadow(0 4px 20px rgba(255,77,166,0.4));
+}
+.bannerDrop{animation:dropBanner .9s cubic-bezier(.22,1,.36,1);}
+.bannerSwing{animation:swingBanner 3.5s ease-in-out infinite alternate;}
+@keyframes dropBanner{
+  0%{transform:translate(-50%,-240px);opacity:0;}
+  100%{transform:translate(-50%,0);opacity:1;}
+}
+@keyframes swingBanner{0%{rotate:-3deg;}100%{rotate:3deg;}}
+#cake{
+  display:none;width:300px;margin-top:28px;
+  filter:drop-shadow(0 0 30px rgba(255,77,166,0.5));
+}
+.pop{animation:cakePop .7s cubic-bezier(.22,1,.36,1);}
+@keyframes cakePop{
+  0%{transform:scale(.1);}65%{transform:scale(1.12);}100%{transform:scale(1);}
+}
+.balloon{
+  position:fixed;font-size:44px;bottom:-100px;
+  animation:balloonUp 10s linear forwards,sway 3.5s ease-in-out infinite alternate;
+  z-index:999;pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(255,77,166,0.6));
+}
+@keyframes balloonUp{to{transform:translateY(-160vh);}}
+@keyframes sway{0%{margin-left:-16px;}100%{margin-left:16px;}}
+.floatHeart{position:fixed;font-size:28px;bottom:-40px;animation:heartUp 9s linear forwards;pointer-events:none;}
+@keyframes heartUp{to{transform:translateY(-140vh);}}
+.heart{position:fixed;font-size:24px;pointer-events:none;animation:heartFloat 2.8s forwards ease-out;}
+@keyframes heartFloat{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-130px) scale(.5);opacity:0;}
+}
+.confetti{position:fixed;width:9px;height:9px;border-radius:2px;animation:fall 4s linear forwards;pointer-events:none;}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:.3;}
+}
+.firework{position:fixed;width:7px;height:7px;border-radius:50%;animation:explode 1.2s ease-out forwards;pointer-events:none;}
+@keyframes explode{0%{transform:scale(1);opacity:1;}100%{transform:scale(18);opacity:0;}}
+.popup{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(20,0,35,0.88);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,150,200,0.25);
+  padding:44px 52px;border-radius:28px;
+  display:none;color:white;width:500px;z-index:200;
+  box-shadow:0 20px 80px rgba(255,0,120,0.25),0 0 0 1px rgba(255,255,255,0.06) inset;
+  animation:popIn .4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn{
+  from{opacity:0;transform:translate(-50%,-50%) scale(.88);}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1);}
+}
+.popup h3{
+  font-size:1.5rem;font-weight:400;margin-bottom:16px;
+  background:linear-gradient(90deg,#ff9de0,#ff4da6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.popup p{color:rgba(255,200,230,0.85);font-size:1rem;margin-bottom:10px;}
+#photoPopup img{
+  width:300px;border-radius:18px;margin:10px 0 18px;
+  border:2px solid rgba(255,150,200,0.3);
+  box-shadow:0 4px 30px rgba(255,0,120,0.3);
+}
+#letterPage{
+  display:none;position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%);width:600px;z-index:200;
+  animation:popIn .5s cubic-bezier(.22,1,.36,1);
+}
+.letter{
+  background:rgba(20,0,35,0.9);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,150,200,0.25);
+  padding:44px 52px;border-radius:28px;
+  color:rgba(255,220,240,0.92);line-height:1.85;
+  font-size:1.05rem;font-weight:300;
+  max-height:85vh;overflow:auto;
+  box-shadow:0 20px 80px rgba(255,0,120,0.25),0 0 0 1px rgba(255,255,255,0.06) inset;
+  scrollbar-width:thin;scrollbar-color:rgba(255,77,166,0.4) transparent;
+}
+.letter h3{
+  font-size:1.7rem;font-weight:400;margin-bottom:22px;
+  background:linear-gradient(90deg,#ff9de0,#ff4da6,#c96dff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.letter-divider{border:none;border-top:1px solid rgba(255,150,200,0.2);margin:22px 0;}
+.goldText{
+  background:linear-gradient(90deg,#ffe080,#ffd700,#ffb347);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:500;font-size:1.05rem;line-height:2;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<img src="banner.png" id="banner">
+
+<div class="container">
+
+  <div id="s1">
+    <div class="glass-card">
+      <span id="typing" class="handwriting"></span>
+      <p class="subtitle" id="sub1" style="display:none">something made with love, just for you 🌸</p>
+      <button class="btn" onclick="nextStep(2);event.stopPropagation();" id="startBtn" style="display:none">Next ❤️</button>
+    </div>
+  </div>
+
+  <div id="s2" style="display:none">
+    <div class="glass-card">
+      <h2>I made something special for you ✨</h2>
+      <p class="subtitle">took a while but totally worth it</p>
+      <button class="btn" onclick="nextStep(3);event.stopPropagation();">Next</button>
+    </div>
+  </div>
+
+  <div id="s3" style="display:none">
+    <div class="glass-card">
+      <h2>Do you wanna see it? 😊</h2>
+      <p class="subtitle">you're going to love this</p>
+      <button class="btn" onclick="nextStep(4);event.stopPropagation();">Yes!</button>
+    </div>
+  </div>
+
+  <div id="s4" style="display:none">
+    <div class="glass-card">
+      <h2>Have a look Madam Ji 👀</h2>
+      <p class="subtitle">lights off, magic on</p>
+      <button class="btn" onclick="lightsOn();event.stopPropagation();">Lights On 💡</button>
+    </div>
+  </div>
+
+  <div id="s5" style="display:none">
+    <div class="glass-card">
+      <h2>Every party needs music 🎵</h2>
+      <p class="subtitle">your favourite</p>
+      <button class="btn" onclick="playSheky();event.stopPropagation();">Play Music 🎶</button>
+    </div>
+  </div>
+
+  <div id="s6" style="display:none">
+    <div class="glass-card">
+      <h2>Let's make it festive 🎀</h2>
+      <p class="subtitle">hang the banners!</p>
+      <button class="btn" onclick="decorate();event.stopPropagation();">Decorate 🎉</button>
+    </div>
+  </div>
+
+  <div id="s7" style="display:none">
+    <div class="glass-card">
+      <h2>Up, up and away! 🌸</h2>
+      <p class="subtitle">let them fly</p>
+      <button class="btn" onclick="flyBalloons();event.stopPropagation();">Fly Balloons 🎈</button>
+    </div>
+  </div>
+
+  <div id="s8" style="display:none">
+    <div class="glass-card">
+      <h2>The moment you've been waiting for 🎂</h2>
+      <p class="subtitle">make a wish first!</p>
+      <button class="btn" onclick="showCake();event.stopPropagation();">Cut the Cake 🎂</button>
+    </div>
+  </div>
+
+  <img src="cake.png" id="cake">
+
+</div>
+
+<div class="popup" id="popupPhotoIntro">
+  <h3>One more surprise 🧁💗</h3>
+  <p>for my cute little cupcake</p>
+  <button class="btn" onclick="showPhoto();event.stopPropagation();">Open</button>
+</div>
+
+<div class="popup" id="photoPopup">
+  <h3>Look who's special today 💖</h3>
+  <img src="chiku.jpg" alt="Chiku">
+  <p>My little cupcake ✨</p>
+  <button class="btn" onclick="showMessagePopup();event.stopPropagation();">Next</button>
+</div>
+
+<div class="popup" id="popupMsg">
+  <h3>I wrote you something 💌</h3>
+  <p style="color:rgba(255,200,230,0.7);font-size:.95rem;">straight from the heart</p>
+  <button class="btn" onclick="showMessage();event.stopPropagation();">Open</button>
+</div>
+
+<div id="letterPage">
+  <div class="letter">
+    <h3>💖 Dear Chiku 💖</h3>
+    <p>
+      Today is a very special day because someone truly amazing was born. 🎂✨
+      <br><br>
+      I hope this birthday brings you lots of happiness,
+      beautiful memories and all the things that make you smile.
+      <br><br>
+      You deserve all the good things in life and I hope
+      this year becomes one of the best chapters of your story.
+      <br><br>
+      May your dreams slowly turn into reality and every step
+      you take bring you closer to the beautiful future you deserve.
+      <br><br>
+      Keep smiling, keep shining and never stop being
+      the wonderful person you are.
+      <br><br>
+      Happy Birthday Chiku 🎉<br>
+      I hope today becomes one of your happiest days 💗
+    </p>
+    <hr class="letter-divider">
+    <p class="goldText">
+      💗 From Omii 💗<br>
+      Forever yours, with love and endless smiles ✨
+    </p>
+  </div>
+</div>
+
+<audio id="sheky"><source src="sheky.mpeg"></audio>
+<audio id="pretty"><source src="pretty.mpeg"></audio>
+
+<script>
+const cvs=document.getElementById('stars');
+const ctx=cvs.getContext('2d');
+let W,H,stars=[];
+
+function initStars(){
+  W=cvs.width=window.innerWidth;
+  H=cvs.height=window.innerHeight;
+  stars=Array.from({length:200},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    r:Math.random()*1.4+.3,
+    a:Math.random(),da:.003+Math.random()*.007,
+    dx:(Math.random()-.5)*.12,dy:(Math.random()-.5)*.12
+  }));
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{
+    s.a+=s.da; if(s.a>1||s.a<0) s.da*=-1;
+    s.x+=s.dx; s.y+=s.dy;
+    if(s.x<0)s.x=W; if(s.x>W)s.x=0;
+    if(s.y<0)s.y=H; if(s.y>H)s.y=0;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,200,230,${s.a*.85})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize',initStars);
+initStars(); drawStars();
+
+const text="Hey Chiku... I made something special for you ❤️";
+let i=0,balloonInterval;
+
+function typeText(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++; setTimeout(typeText,65);
+  }else{
+    document.getElementById("sub1").style.display="block";
+    document.getElementById("startBtn").style.display="inline-block";
+  }
+}
+window.onload=typeText;
+
+function nextStep(n){
+  for(let x=1;x<=8;x++){let s=document.getElementById("s"+x);if(s)s.style.display="none";}
+  document.getElementById("s"+n).style.display="block";
+}
+
+function burstHearts(){
+  for(let i=0;i<22;i++){
+    let h=document.createElement("div");
+    h.className="heart"; h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw"; h.style.top=Math.random()*100+"vh";
+    document.body.appendChild(h); setTimeout(()=>h.remove(),3000);
+  }
+}
+
+function createConfetti(){
+  for(let i=0;i<100;i++){
+    setTimeout(()=>{
+      let c=document.createElement("div"); c.className="confetti";
+      c.style.left=Math.random()*100+"vw";
+      c.style.background="hsl("+Math.random()*360+",80%,65%)";
+      document.body.appendChild(c); setTimeout(()=>c.remove(),4500);
+    },i*55);
+  }
+}
+
+function floatHearts(){
+  setInterval(()=>{
+    let h=document.createElement("div"); h.className="floatHeart";
+    h.innerHTML=["💗","💖","💝","✨"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h); setTimeout(()=>h.remove(),9000);
+  },1200);
+}
+
+function launchFireworks(){
+  for(let i=0;i<40;i++){
+    setTimeout(()=>{
+      let f=document.createElement("div"); f.className="firework";
+      f.style.left=Math.random()*100+"vw"; f.style.top=Math.random()*65+"vh";
+      f.style.background="hsl("+Math.random()*360+",100%,65%)";
+      document.body.appendChild(f); setTimeout(()=>f.remove(),1200);
+    },i*110);
+  }
+}
+
+function lightsOn(){ document.body.classList.add("pink-bg"); burstHearts(); nextStep(5); }
+function playSheky(){ document.getElementById("sheky").play(); nextStep(6); }
+
+function decorate(){
+  const b=document.getElementById("banner");
+  b.style.display="block"; b.classList.add("bannerDrop");
+  setTimeout(()=>b.classList.add("bannerSwing"),900);
+  burstHearts(); nextStep(7);
+}
+
+function flyBalloons(){
+  nextStep(8);
+  balloonInterval=setInterval(()=>{
+    let b=document.createElement("div"); b.className="balloon";
+    b.innerHTML=["🎈","🎀","🌸","💜"][Math.floor(Math.random()*4)];
+    b.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(b); setTimeout(()=>b.remove(),10000);
+  },650);
+}
+
+function showCake(){
+  document.getElementById("s8").style.display="none";
+  const cake=document.getElementById("cake");
+  cake.style.display="block"; cake.classList.add("pop");
+  burstHearts(); launchFireworks();
+  setTimeout(()=>{
+    clearInterval(balloonInterval);
+    document.getElementById("popupPhotoIntro").style.display="block";
+  },15000);
+}
+
+function showPhoto(){
+  document.getElementById("popupPhotoIntro").style.display="none";
+  document.getElementById("photoPopup").style.display="block";
+  document.getElementById("sheky").pause();
+  document.getElementById("pretty").play();
+  burstHearts();
+}
+
+function showMessagePopup(){
+  document.getElementById("photoPopup").style.display="none";
+  document.getElementById("popupMsg").style.display="block";
+}
+
+function showMessage(){
+  document.getElementById("popupMsg").style.display="none";
+  document.getElementById("banner").style.display="none";
+  document.body.classList.add("final-bg");
+  document.getElementById("letterPage").style.display="block";
+  burstHearts(); createConfetti(); floatHearts();
+}
+
+function spawnHearts(x,y){
+  for(let i=0;i<6;i++){
+    let h=document.createElement("div"); h.className="heart"; h.innerHTML="💗";
+    h.style.left=(x+Math.random()*40-20)+"px";
+    h.style.top=(y+Math.random()*40-20)+"px";
+    document.body.appendChild(h); setTimeout(()=>h.remove(),3000);
+  }
+}
+
+document.addEventListener("click",e=>{
+  if(e.target.closest("button,.btn")) return;
+  spawnHearts(e.clientX,e.clientY);
+});
+</script>
+</body>
+</html>
